@@ -1,0 +1,704 @@
+================================================================================
+                    UML CLASS DIAGRAM - AIRPORT MANAGEMENT SYSTEM
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              MODEL CLASSES                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────┐
+│      Aircraft        │
+├──────────────────────┤
+│ - aircraftId: int    │
+│ - registrationNumber │
+│ - model: String      │
+│ - capacity: int      │
+│ - status: String     │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│      Terminal        │
+├──────────────────────┤
+│ - terminalId: int    │
+│ - terminalName       │
+│ - capacity: int      │
+│ - status: String     │
+│ - createdAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│        Gate          │
+├──────────────────────┤
+│ - gateId: int        │
+│ - gateNumber: String │
+│ - terminalId: int    │
+│ - status: String     │
+│ - createdAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│       Flight         │
+├──────────────────────┤
+│ - flightId: int      │
+│ - flightNumber       │
+│ - aircraftId: int    │
+│ - origin: String     │
+│ - destination        │
+│ - scheduledDeparture │
+│ - scheduledArrival   │
+│ - gateId: int        │
+│ - status: String     │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│      Passenger       │
+├──────────────────────┤
+│ - passengerId: int   │
+│ - firstName: String  │
+│ - lastName: String   │
+│ - email: String      │
+│ - phone: String      │
+│ - passportNumber     │
+│ - dateOfBirth: Date  │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│       Booking        │
+├──────────────────────┤
+│ - bookingId: int     │
+│ - passengerId: int   │
+│ - flightId: int      │
+│ - seatNumber: String │
+│ - bookingDate: Date  │
+│ - bookingStatus      │
+│ - ticketPrice: double│
+└──────────────────────┘
+
+┌──────────────────────┐
+│      CheckIn         │
+├──────────────────────┤
+│ - checkInId: int     │
+│ - bookingId: int     │
+│ - checkInTime: Date  │
+│ - seatAssigned       │
+│ - boardingPassNumber │
+│ - checkInStatus      │
+└──────────────────────┘
+
+┌──────────────────────┐
+│       Baggage        │
+├──────────────────────┤
+│ - baggageId: int     │
+│ - bookingId: int     │
+│ - baggageTag: String │
+│ - weightKg: double   │
+│ - status: String     │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│        Staff         │
+├──────────────────────┤
+│ - staffId: int       │
+│ - firstName: String  │
+│ - lastName: String   │
+│ - email: String      │
+│ - phone: String      │
+│ - role: String       │
+│ - employeeId: String │
+│ - hireDate: Date     │
+│ - status: String     │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│   RunwaySchedule     │
+├──────────────────────┤
+│ - scheduleId: int    │
+│ - flightId: int      │
+│ - runwayNumber       │
+│ - scheduledTime      │
+│ - status: String     │
+│ - createdAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    FlightStatus      │
+├──────────────────────┤
+│ - statusId: int      │
+│ - flightId: int      │
+│ - status: String     │
+│ - actualDeparture    │
+│ - actualArrival      │
+│ - delayReason: String│
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│       Payment        │
+├──────────────────────┤
+│ - paymentId: int     │
+│ - bookingId: int     │
+│ - amount: double     │
+│ - paymentMethod      │
+│ - paymentStatus      │
+│ - paymentDate: Date  │
+│ - transactionId      │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     SecurityLog      │
+├──────────────────────┤
+│ - logId: int         │
+│ - passengerId: int   │
+│ - staffId: int       │
+│ - clearanceType      │
+│ - clearanceStatus    │
+│ - securityCheckTime  │
+│ - notes: String      │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    Maintenance       │
+├──────────────────────┤
+│ - maintenanceId: int │
+│ - aircraftId: int    │
+│ - maintenanceType    │
+│ - scheduledDate      │
+│ - completionDate     │
+│ - status: String     │
+│ - description: String│
+│ - cost: double       │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│      Feedback        │
+├──────────────────────┤
+│ - feedbackId: int    │
+│ - passengerId: int   │
+│ - bookingId: int     │
+│ - rating: int        │
+│ - feedbackType       │
+│ - comments: String   │
+│ - status: String     │
+│ - createdAt: Date    │
+│ - updatedAt: Date    │
+└──────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              DAO INTERFACES                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────┐
+│     AircraftDAO      │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findAll()          │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     TerminalDAO      │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findAll()          │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│       GateDAO        │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findAll()          │
+│ + findByTerminal()   │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│      FlightDAO       │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findAll()          │
+│ + findByDate()       │
+│ + findByStatus()     │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    PassengerDAO      │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByEmail()      │
+│ + findAll()          │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     BookingDAO       │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByPassenger()  │
+│ + findByFlight()     │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     CheckInDAO       │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByBooking()    │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     BaggageDAO       │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByBooking()    │
+│ + updateStatus()     │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│      StaffDAO        │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByRole()       │
+│ + findAll()          │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  RunwayScheduleDAO   │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByFlight()     │
+│ + findByRunway()     │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│   FlightStatusDAO    │
+├──────────────────────┤
+│ + create()           │
+│ + findByFlight()     │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     PaymentDAO       │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByBooking()    │
+│ + updateStatus()     │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│   SecurityLogDAO     │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findAll()          │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  MaintenanceDAO      │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByAircraft()   │
+│ + update()           │
+│ + delete()           │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    FeedbackDAO       │
+├──────────────────────┤
+│ + create()           │
+│ + findById()         │
+│ + findByPassenger()  │
+│ + updateStatus()     │
+│ + delete()           │
+└──────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            SERVICE LAYER                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────┐
+│   AircraftService    │
+├──────────────────────┤
+│ - aircraftDAO        │
+│ + createAircraft()   │
+│ + getAllAircraft()   │
+│ + updateAircraft()   │
+│ + deleteAircraft()   │
+└──────────────────────┘
+
+┌──────────────────────┐
+│   TerminalService    │
+├──────────────────────┤
+│ - terminalDAO        │
+│ - gateDAO            │
+│ + createTerminal()   │
+│ + getAllTerminals()  │
+│ + updateTerminal()   │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     GateService      │
+├──────────────────────┤
+│ - gateDAO            │
+│ + createGate()       │
+│ + getGatesByTerminal│
+│ + updateGateStatus() │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    FlightService     │
+├──────────────────────┤
+│ - flightDAO          │
+│ - aircraftDAO        │
+│ - gateDAO            │
+│ + createFlight()     │
+│ + updateFlight()     │
+│ + cancelFlight()     │
+│ + getFlightsByDate() │
+└──────────────────────┘
+
+┌──────────────────────┐
+│   PassengerService   │
+├──────────────────────┤
+│ - passengerDAO       │
+│ + createPassenger()  │
+│ + findPassenger()    │
+│ + updatePassenger()  │
+│ + deletePassenger()  │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    BookingService    │
+├──────────────────────┤
+│ - bookingDAO         │
+│ - flightDAO          │
+│ - passengerDAO       │
+│ + createBooking()    │
+│ + cancelBooking()    │
+│ + getBookingsByFlight│
+└──────────────────────┘
+
+┌──────────────────────┐
+│    CheckInService    │
+├──────────────────────┤
+│ - checkInDAO         │
+│ - bookingDAO         │
+│ + checkInPassenger() │
+│ + assignSeat()       │
+│ + generateBoardingPass│
+└──────────────────────┘
+
+┌──────────────────────┐
+│    BaggageService    │
+├──────────────────────┤
+│ - baggageDAO         │
+│ - bookingDAO         │
+│ + registerBaggage()  │
+│ + updateBaggageStatus│
+│ + trackBaggage()     │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     StaffService     │
+├──────────────────────┤
+│ - staffDAO           │
+│ + createStaff()      │
+│ + getStaffByRole()   │
+│ + updateStaff()      │
+│ + deleteStaff()      │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ RunwayScheduleService│
+├──────────────────────┤
+│ - runwayScheduleDAO  │
+│ - flightDAO          │
+│ + scheduleRunway()   │
+│ + updateSchedule()   │
+│ + getRunwaySchedule()│
+└──────────────────────┘
+
+┌──────────────────────┐
+│  FlightStatusService │
+├──────────────────────┤
+│ - flightStatusDAO    │
+│ - flightDAO          │
+│ + updateFlightStatus()│
+│ + getFlightStatus()  │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    PaymentService    │
+├──────────────────────┤
+│ - paymentDAO         │
+│ - bookingDAO         │
+│ + processPayment()   │
+│ + processRefund()    │
+│ + getPaymentHistory()│
+└──────────────────────┘
+
+┌──────────────────────┐
+│  SecurityLogService  │
+├──────────────────────┤
+│ - securityLogDAO     │
+│ + logSecurityCheck() │
+│ + getSecurityLogs()  │
+│ + updateClearance()  │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ MaintenanceService   │
+├──────────────────────┤
+│ - maintenanceDAO     │
+│ - aircraftDAO        │
+│ + scheduleMaintenance│
+│ + completeMaintenance│
+│ + getMaintenanceSchedule│
+└──────────────────────┘
+
+┌──────────────────────┐
+│   FeedbackService    │
+├──────────────────────┤
+│ - feedbackDAO        │
+│ + submitFeedback()   │
+│ + getFeedbackByType()│
+│ + resolveFeedback() │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    ReportService     │
+├──────────────────────┤
+│ - flightDAO          │
+│ - bookingDAO         │
+│ - baggageDAO         │
+│ + getDailyFlights()  │
+│ + getPassengerCount()│
+│ + getCancellations() │
+│ + getBaggageStats()  │
+└──────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           CONTROLLER LAYER                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────┐
+│  FlightController    │
+├──────────────────────┤
+│ - flightService      │
+│ - aircraftService    │
+│ - gateService        │
+│ + manageFlights()    │
+│ + scheduleFlight()   │
+│ + updateFlight()     │
+│ + cancelFlight()     │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  BookingController   │
+├──────────────────────┤
+│ - bookingService     │
+│ - passengerService   │
+│ - flightService      │
+│ + manageBookings()   │
+│ + createBooking()    │
+│ + cancelBooking()    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  PassengerController │
+├──────────────────────┤
+│ - passengerService   │
+│ + managePassengers() │
+│ + createPassenger()  │
+│ + updatePassenger()  │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  StaffController     │
+├──────────────────────┤
+│ - staffService       │
+│ + manageStaff()      │
+│ + addStaff()         │
+│ + updateStaff()      │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  BaggageController   │
+├──────────────────────┤
+│ - baggageService     │
+│ - bookingService     │
+│ + manageBaggage()    │
+│ + registerBaggage()  │
+│ + trackBaggage()     │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ MaintenanceController│
+├──────────────────────┤
+│ - maintenanceService │
+│ - aircraftService    │
+│ + manageMaintenance()│
+│ + scheduleMaintenance│
+└──────────────────────┘
+
+┌──────────────────────┐
+│ RunwayGateController │
+├──────────────────────┤
+│ - runwayScheduleService│
+│ - gateService        │
+│ - terminalService    │
+│ + manageRunwaySchedule│
+│ + manageGates()      │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  PaymentController   │
+├──────────────────────┤
+│ - paymentService     │
+│ - bookingService     │
+│ + managePayments()   │
+│ + processPayment()   │
+│ + processRefund()    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ FeedbackController   │
+├──────────────────────┤
+│ - feedbackService    │
+│ + manageFeedback()   │
+│ + submitFeedback()   │
+│ + resolveFeedback()  │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  ReportController    │
+├──────────────────────┤
+│ - reportService      │
+│ + generateReports()  │
+│ + showAnalytics()    │
+└──────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            UTILITY CLASSES                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────┐
+│  DatabaseConnection  │
+├──────────────────────┤
+│ - connection: Connection│
+│ + getConnection()    │
+│ + closeConnection()  │
+└──────────────────────┘
+
+┌──────────────────────┐
+│     Validator        │
+├──────────────────────┤
+│ + validateEmail()    │
+│ + validatePhone()    │
+│ + validateDate()     │
+│ + validatePrice()    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│    InputHelper       │
+├──────────────────────┤
+│ + readString()       │
+│ + readInt()          │
+│ + readDouble()       │
+│ + readDate()         │
+└──────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              UI CLASSES                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────┐
+│   MainMenu           │
+├──────────────────────┤
+│ + showMainMenu()     │
+│ + handleUserChoice() │
+└──────────────────────┘
+
+┌──────────────────────┐
+│  AirportManagementApp│
+├──────────────────────┤
+│ - main()             │
+│ + initialize()       │
+│ + run()              │
+└──────────────────────┘
+
+================================================================================
+                              RELATIONSHIPS
+================================================================================
+
+Model Classes:
+- Flight ──→ Aircraft (Many-to-One)
+- Flight ──→ Gate (Many-to-One)
+- Booking ──→ Passenger (Many-to-One)
+- Booking ──→ Flight (Many-to-One)
+- CheckIn ──→ Booking (One-to-One)
+- Baggage ──→ Booking (Many-to-One)
+- Gate ──→ Terminal (Many-to-One)
+- RunwaySchedule ──→ Flight (Many-to-One)
+- FlightStatus ──→ Flight (One-to-One)
+- Payment ──→ Booking (Many-to-One)
+- SecurityLog ──→ Passenger (Many-to-One)
+- SecurityLog ──→ Staff (Many-to-One)
+- Maintenance ──→ Aircraft (Many-to-One)
+- Feedback ──→ Passenger (Many-to-One)
+- Feedback ──→ Booking (Many-to-One)
+
+Service Layer:
+- All Services ──→ Corresponding DAOs (Dependency)
+
+Controller Layer:
+- All Controllers ──→ Corresponding Services (Dependency)
+
+UI Layer:
+- MainMenu ──→ All Controllers (Dependency)
+
+================================================================================
+
